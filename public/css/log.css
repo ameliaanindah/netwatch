@@ -1,0 +1,326 @@
+/*
+ * NetWatch — Log Riwayat Ping
+ * File: public/css/admin/log.css
+ */
+
+/* ============================================================
+   STATS BAR
+============================================================ */
+.log-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.log-stat-card {
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+}
+
+.log-stat-card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,.07);
+    transform: translateY(-2px);
+}
+
+.log-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    border-radius: 4px 0 0 4px;
+}
+
+.log-stat-card.total::before { background: var(--red-400); }
+.log-stat-card.up::before    { background: #22c55e; }
+.log-stat-card.down::before  { background: #ef4444; }
+.log-stat-card.info::before  { background: #3b82f6; }
+
+.log-stat-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+
+.log-stat-icon svg { width: 20px; height: 20px; }
+
+.log-stat-card.total .log-stat-icon { background: var(--red-50);  color: var(--red-500); }
+.log-stat-card.up    .log-stat-icon { background: #dcfce7;        color: #16a34a; }
+.log-stat-card.down  .log-stat-icon { background: #fee2e2;        color: #dc2626; }
+.log-stat-card.info  .log-stat-icon { background: #eff6ff;        color: #3b82f6; }
+
+.log-stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+}
+
+.log-stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--gray-900);
+    line-height: 1;
+}
+
+/* ============================================================
+   FILTER GRID
+============================================================ */
+.log-filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 16px;
+    align-items: end;
+}
+
+/* ============================================================
+   TOOLBAR ACTION BUTTONS
+============================================================ */
+.btn-log-danger {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    font-size: 12.5px; font-weight: 600; font-family: inherit;
+    background: #fee2e2; color: #dc2626;
+    border: 1.5px solid #fca5a5;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .18s;
+}
+.btn-log-danger:hover { background: #fecaca; border-color: #f87171; }
+
+.btn-log-warning {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    font-size: 12.5px; font-weight: 600; font-family: inherit;
+    background: #fef9c3; color: #b45309;
+    border: 1.5px solid #fde68a;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .18s;
+}
+.btn-log-warning:hover { background: #fef08a; border-color: #facc15; }
+
+/* ============================================================
+   DANGER SOLID BUTTON
+============================================================ */
+.btn-danger-full {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 20px;
+    font-size: 13px; font-weight: 700; font-family: inherit;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .18s;
+    box-shadow: 0 4px 14px rgba(220,38,38,.3);
+}
+.btn-danger-full:hover  { background: linear-gradient(135deg, #dc2626, #b91c1c); box-shadow: 0 6px 20px rgba(220,38,38,.4); transform: translateY(-1px); }
+.btn-danger-full:active { transform: scale(.97); }
+.btn-danger-full.btn-sm-pad { padding: 7px 16px; font-size: 12.5px; }
+
+/* ============================================================
+   TABLE
+============================================================ */
+#log-table { width: 100%; }
+
+.td-ip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gray-600);
+}
+
+.badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+}
+
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+.badge-up            { background: #dcfce7; color: #16a34a; }
+.badge-up .badge-dot { background: #16a34a; }
+
+.badge-down            { background: #fee2e2; color: #dc2626; }
+.badge-down .badge-dot { background: #dc2626; }
+
+/* ============================================================
+   LATENCY BADGE
+============================================================ */
+.log-latency {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+.log-latency.lat-ok   { background: #dcfce7; color: #16a34a; }
+.log-latency.lat-mid  { background: #fef9c3; color: #b45309; }
+.log-latency.lat-high { background: #fee2e2; color: #dc2626; }
+
+/* ============================================================
+   PAGINATION
+============================================================ */
+.log-pagination {
+    padding: 16px 24px;
+    display: flex; justify-content: flex-end;
+}
+
+.log-pagination .pagination { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+
+.log-pagination .page-item .page-link {
+    display: flex; align-items: center;
+    padding: 6px 12px;
+    font-size: 13px; font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid var(--gray-200);
+    color: var(--gray-600);
+    text-decoration: none;
+    transition: all .15s;
+}
+.log-pagination .page-item.active .page-link { background: var(--red-500); color: #fff; border-color: var(--red-500); }
+.log-pagination .page-item .page-link:hover   { background: var(--red-50); color: var(--red-500); border-color: var(--red-200); }
+
+/* ============================================================
+   MODAL — CONFIRM COMPONENTS
+============================================================ */
+.modal-body-confirm {
+    text-align: center;
+    padding: 36px 28px 28px;
+}
+
+.confirm-icon-wrap {
+    width: 68px; height: 68px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+}
+.confirm-icon-wrap.danger  { background: linear-gradient(135deg, #fee2e2, #fecaca); box-shadow: 0 8px 28px rgba(220,38,38,.2); }
+.confirm-icon-wrap.warning { background: linear-gradient(135deg, #fef9c3, #fef08a); box-shadow: 0 8px 28px rgba(245,158,11,.2); }
+
+.confirm-title { font-size: 19px; font-weight: 800; color: var(--gray-900); margin-bottom: 10px; }
+.confirm-desc  { font-size: 13px; color: var(--gray-500); line-height: 1.6; margin-bottom: 14px; }
+
+.confirm-info-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 13px; color: var(--gray-700); line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+.confirm-warning-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fee2e2;
+    border: 1.5px solid #fca5a5;
+    color: #b91c1c;
+    font-size: 12px; font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 99px;
+    margin-bottom: 28px;
+}
+
+.confirm-actions { display: flex; gap: 10px; justify-content: center; }
+
+/* ============================================================
+   MODAL — DELETE WARNING BOX
+============================================================ */
+.log-delete-warning {
+    display: flex; align-items: center; gap: 8px;
+    background: #fff5f5;
+    border: 1.5px solid #fca5a5;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px; color: #b91c1c; font-weight: 500;
+}
+
+/* ============================================================
+   MODAL — FORM GRID
+============================================================ */
+.form-grid-single {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+/* ============================================================
+   SWITCH CHECKLIST
+============================================================ */
+.switch-picker-wrap { margin-top: 16px; }
+
+.switch-master-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+}
+
+.switch-master-label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 600;
+    cursor: pointer; color: var(--gray-600);
+}
+
+.switch-master-label input[type="checkbox"] {
+    width: 15px; height: 15px;
+    cursor: pointer;
+    accent-color: #dc2626;
+}
+
+.switch-count-hint {
+    font-size: 11px;
+    color: var(--gray-400);
+}
+
+.switch-checklist {
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 4px;
+    background: #fafafa;
+}
+
+.switch-check-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .12s;
+}
+.switch-check-item:hover { background: #f1f5f9; }
+
+.switch-check-item input[type="checkbox"] {
+    width: 14px; height: 14px;
+    cursor: pointer;
+    accent-color: #dc2626;
+    flex-shrink: 0;
+}
+
+.switch-check-name { font-size: 13px; font-weight: 600; color: var(--gray-800); flex: 1; }
+.switch-check-ip   { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--gray-400); }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1100px) {
+    .log-stats-bar   { grid-template-columns: repeat(2, 1fr); }
+    .log-filter-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+    .log-stats-bar   { grid-template-columns: 1fr; }
+    .log-filter-grid { grid-template-columns: 1fr; }
+}
